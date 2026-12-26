@@ -23,7 +23,9 @@ function wikiUrl(site, title) {
  */
 export function buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl }) {
   const site = source.wikisource?.site || "en.wikisource.org";
-  const chapterTitles = new Map(plan.chapters.map((c) => [c.n, c.title]));
+  // A work kept on one Wikisource page (The Prophet) is one chapter: name it after the book.
+  const single = plan.chapters.length === 1 && plan.chapters[0].title === "Opening pages";
+  const chapterTitles = new Map(plan.chapters.map((c) => [c.n, single ? source.title : c.title]));
   const lastN = plan.chapters.length + 1;
   const downloads = [];
   const creditFiles = [];
@@ -86,6 +88,36 @@ export function buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl }
     });
   }
 
+  // Unit C3a: the book's own music bed, from Commons (public domain, CC0 or CC BY only).
+  let music = null;
+  if (source.music) {
+    const m = source.music;
+    const info = imageInfo.get(m.commons) || imageInfo.get(String(m.commons).replace(/ /g, "_"));
+    if (!info || !info.license) throw new Error(`buildBook: no licence for music ${m.commons}`);
+    if (/BY-SA|\bNC\b|-NC|\bND\b|-ND/i.test(info.license)) {
+      throw new Error(`buildBook: music ${m.commons} is ${info.license}, not public domain, CC0 or CC BY`);
+    }
+    downloads.push({ url: info.url || info.thumbUrl, path: m.file });
+    creditFiles.push({
+      path: m.file,
+      source: info.descriptionUrl,
+      license: info.license,
+      licenseUrl: info.licenseUrl || "",
+      author: m.artist || info.artist || "",
+      basis: `Music bed "${m.title}", licensed ${info.license} via Wikimedia Commons`,
+    });
+    music = {
+      url: m.file,
+      title: m.title,
+      artist: m.artist || info.artist || "",
+      license: info.license,
+      licenseUrl: info.licenseUrl || "",
+      source: info.descriptionUrl,
+      loop: m.loop ?? true,
+      duckVolume: m.duckVolume ?? 0.2,
+    };
+  }
+
   const canonical = normalise(canonicalText(pages));
   const book = {
     id: source.id,
@@ -106,7 +138,7 @@ export function buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl }
     wordCount: canonical ? canonical.split(" ").length : 0,
     chapters,
     narration: null,
-    music: null,
+    music,
     credits: "credits.json",
     pipeline: PIPELINE_VERSION,
   };

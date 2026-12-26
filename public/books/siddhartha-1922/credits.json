@@ -1,0 +1,303 @@
+{
+  "book": "siddhartha-1922",
+  "text": {
+    "source": "https://www.gutenberg.org/ebooks/2500",
+    "scan": "",
+    "license": "Public domain (text)",
+    "basis": {
+      "india": "Hermann Hesse died 1962: his German text is public domain in India from 2023 (author death + 60 years); the English translation was given to the public domain by its translators through Project Gutenberg",
+      "us": "Published 1922, before 1931: public domain in the US; the translation is released to the public domain on Project Gutenberg",
+      "images": "Each picture's own licence is in credits.json (public domain, CC BY-SA with its author, or original work)"
+    }
+  },
+  "files": [
+    {
+      "path": "img/01-brahmin-son.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/01b-ganges-bathing.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Badende_Indi%C3%ABrs_aan_de_oever_van_de_Ganges,_RP-T-1949-673-46.jpg",
+      "license": "CC 0",
+      "licenseUrl": "",
+      "author": "Rijksmuseum (RP-T-1949-673-46)",
+      "basis": "Rijksmuseum (RP-T-1949-673-46) · CC0 Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/01c-father-farewell.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/02-samanas-forest.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/02b-pahari-forest-grove.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Painting_of_Guru_Gobind_Singh_seated_in_a_forest_grove_receiving_a_princely_devotee,_perhaps_his_son,_Pahari,_circa_late-19th_century.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Pahari School",
+      "basis": "Pahari School, late 19th century · Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/02c-rope-bridge-serinagur.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Thomas_Daniell_-_The_Rope_Bridge_at_Serinagur_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Thomas Daniell (1749–1840)",
+      "basis": "Thomas Daniell (1749–1840) · Google Art Project · Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/03a-gotama-grove.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/03-gotama-sarnath.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gautama_Buddha_delivering_his_first_sermon_to_his_first_five_disciples.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "",
+      "author": "Gautama Buddha delivering his first sermon — photo by Aliva Sahoo",
+      "basis": "Gautama Buddha delivering his first sermon — photo by Aliva Sahoo · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "path": "img/03c-sarnath-preaching-buddha.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Buddha_in_Sarnath_Museum_(Dhammajak_Mutra).jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "",
+      "author": "Buddha in Sarnath Museum — photo by พระมหาเทวประภาส วชิรญาณเมธี",
+      "basis": "Buddha in Sarnath Museum — photo by พระมหาเทวประภาส วชิรญาณเมธี · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "path": "img/04a-awakening-path.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/04-awakening-ganges.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Thomas_Daniell_-_Fakir%27s_Rock_at_Sultanganj,_on_the_Ganges_River_-_B1977.14.6141_-_Yale_Center_for_British_Art.jpg",
+      "license": "CC 0",
+      "licenseUrl": "",
+      "author": "Thomas Daniell (1749–1840)",
+      "basis": "Thomas Daniell (1749–1840) · Yale Center for British Art · CC0 Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/04c-lotus-awakening.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Nelumno_nucifera_open_flower_-_botanic_garden_adelaide2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "",
+      "author": "Sacred lotus (Nelumbo nucifera) — photo by Peripitus",
+      "basis": "Sacred lotus (Nelumbo nucifera) — photo by Peripitus · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "path": "img/05-kamala-garden.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/05c-ganges-steps.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Indi%C3%ABrs_op_een_trap_aan_de_Ganges,_RP-T-1949-673-3.jpg",
+      "license": "CC 0",
+      "licenseUrl": "",
+      "author": "Rijksmuseum (RP-T-1949-673-3)",
+      "basis": "Rijksmuseum (RP-T-1949-673-3) · CC0 Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/05b-zenana-garden-night.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mughal_-_Lovers_in_a_Zenana_Garden_at_Night_-_1998.192_-_Art_Institute_of_Chicago.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Mughal School",
+      "basis": "Mughal School · Art Institute of Chicago · Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/06-childlike-people-bazaar.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Painting_of_Maharaja_Ranjit_Singh_in_a_bazaar,_circa_late-19th_century_to_1920.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Indian School",
+      "basis": "Indian School, c. 1890–1920 · Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/06b-ancient-city-gour.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ruins_at_the_Antient_City_of_Gour_formerly_on_the_Banks_of_the_River_Ganges;_an_aquatint_by_Thomas_Daniell,_1795.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Thomas Daniell",
+      "basis": "Thomas Daniell, 1795 · Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/07-samsara-songbird.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/07b-mughal-courtyard.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mughal_harem.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Mughal School",
+      "basis": "Mughal School · Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/07c-manickpur-ganges.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:William_Daniell_-_Manickpur_on_the_Ganges_-_B1975.4.1989_-_Yale_Center_for_British_Art.jpg",
+      "license": "CC 0",
+      "licenseUrl": "",
+      "author": "William Daniell (1769–1837)",
+      "basis": "William Daniell (1769–1837) · Yale Center for British Art · CC0 Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/08a-river-despair.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/08-by-the-river-benares.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Thomas_Daniell_-_Near_Ramnagur,_Benares_-_B2000.6.19_-_Yale_Center_for_British_Art.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Thomas Daniell (1749–1840)",
+      "basis": "Thomas Daniell (1749–1840) · Yale Center for British Art · Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/08c-banks-of-ganges.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:William_Daniell_-_The_Banks_of_the_Ganges_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "William Daniell (1769–1837)",
+      "basis": "William Daniell (1769–1837) · Google Art Project · Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/09-ferryman-river.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/09b-river-boats-shore.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Roeiboten_aan_de_oever_van_de_Ganges,_RP-T-1949-673-24.jpg",
+      "license": "CC 0",
+      "licenseUrl": "",
+      "author": "Rijksmuseum (RP-T-1949-673-24)",
+      "basis": "Rijksmuseum (RP-T-1949-673-24) · CC0 Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/09c-ferry-at-steps.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Roeiboot_bij_een_trap_aan_de_Ganges,_RP-T-1949-673-45.jpg",
+      "license": "CC 0",
+      "licenseUrl": "",
+      "author": "Rijksmuseum (RP-T-1949-673-45)",
+      "basis": "Rijksmuseum (RP-T-1949-673-45) · CC0 Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/10-the-son-gumti.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Thomas_Daniell_-_Gumti_River,_Upper_India_-_B2000.6.23_-_Yale_Center_for_British_Art.jpg",
+      "license": "CC 0",
+      "licenseUrl": "",
+      "author": "Thomas Daniell (1749–1840)",
+      "basis": "Thomas Daniell (1749–1840) · Yale Center for British Art · CC0 Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/10b-son-crossing.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/10c-right-bank-ganges.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:William_Daniell_-_View_Of_The_Right_Bank_Of_The_River_Ganges,_Near_Currah,_December_1788_AID175893.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "William Daniell",
+      "basis": "William Daniell, 1788 · Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/11-om-river.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/11b-beypore-river.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Oil_painting_on_paper_by_Marianne_North_of_Beypore.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Marianne North (1830–1890)",
+      "basis": "Marianne North (1830–1890) · Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/11c-ajanta-mural.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Painting_in_Ajanta_Cave_1-41.jpg",
+      "license": "CC 0",
+      "licenseUrl": "",
+      "author": "Ajanta Caves",
+      "basis": "Ajanta Caves, Cave 1 (c. 5th century CE) · CC0 Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/12a-govinda-vision.jpg",
+      "source": "",
+      "license": "Original work",
+      "licenseUrl": "",
+      "author": "Illustration made for Echoes in Ink (not from the 1922 book)",
+      "basis": "Illustration made for Echoes in Ink (not from the 1922 book)"
+    },
+    {
+      "path": "img/12-govinda-padmapani.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bodhisattva_Padmapani,_cave_1,_Ajanta,_India.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Ajanta Caves",
+      "basis": "Ajanta Caves, Cave 1 (c. 5th century CE) · Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "img/12c-sarnath-standing-buddha.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sarnath_standing_Buddha_5th_century.jpg",
+      "license": "CC 0",
+      "licenseUrl": "",
+      "author": "Sarnath (5th century CE)",
+      "basis": "Sarnath (5th century CE) · CC0 Public Domain via Wikimedia Commons"
+    },
+    {
+      "path": "audio/meditation-impromptu-02.mp3",
+      "source": "https://commons.wikimedia.org/wiki/File:Meditation_Impromptu_02_(ISRC_USUAN1100162).mp3",
+      "license": "CC BY 3.0",
+      "licenseUrl": "",
+      "author": "Meditation Impromptu 02 — Kevin MacLeod (incompetech.com)",
+      "basis": "Meditation Impromptu 02 — Kevin MacLeod (incompetech.com) · CC BY 3.0 · Wikimedia Commons"
+    }
+  ]
+}

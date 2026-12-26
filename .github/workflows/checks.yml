@@ -1,0 +1,30 @@
+# Every pull request: type check, the app's tests (the shelf completeness check among them),
+# the book pipeline's tests with their coverage gate, and a production build. Never deploys.
+name: Checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: App tests (शेल्फ पूर्णता जाँच included)
+        run: npm test
+      - name: Book pipeline tests (coverage ≥ 80%)
+        run: npm run test:books
+      - name: Build
+        run: npx vite build

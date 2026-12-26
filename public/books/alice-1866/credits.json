@@ -367,9 +367,9 @@
       "path": "audio/fairytale-waltz.mp3",
       "source": "https://commons.wikimedia.org/wiki/File:Fairytale_Waltz_(ISRC_USUAN1100232).mp3",
       "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "author": "Kevin MacLeod (incompetech.com)",
-      "basis": "Licensed under Creative Commons Attribution 3.0 via Wikimedia Commons (ISRC USUAN1100232)"
+      "basis": "Music bed \"Fairytale Waltz\", licensed CC BY 3.0 via Wikimedia Commons"
     }
   ]
 }

@@ -1,0 +1,74 @@
+{
+  "id": "the-prophet-1926",
+  "title": "The Prophet",
+  "author": "Kahlil Gibran",
+  "illustrator": "Kahlil Gibran",
+  "lang": "en",
+  "year": "1923",
+  "edition": {
+    "label": "Alfred A. Knopf, New York, 1926 printing (Wikisource scan)",
+    "scan": "Kahlil Gibran - The Prophet (1926 edition, Knopf).pdf",
+    "scanUrl": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_(1926_edition,_Knopf).pdf",
+    "pages": 132
+  },
+  "pagination": "original",
+  "textSha256": "b3dd37b3ef19becd76861247be66aabe3a3facf2ea6b0824e9b377e79989e628",
+  "charCount": 65171,
+  "wordCount": 12533,
+  "chapters": [
+    {
+      "n": 0,
+      "title": "Front matter",
+      "file": "chapters/00.json",
+      "firstSeq": 1,
+      "lastSeq": 8,
+      "pageCount": 8,
+      "plate": "img/p0004-1.png"
+    },
+    {
+      "n": 1,
+      "title": "The Prophet",
+      "file": "chapters/01.json",
+      "firstSeq": 9,
+      "lastSeq": 131,
+      "pageCount": 123,
+      "plate": "img/p0013-1.png"
+    },
+    {
+      "n": 2,
+      "title": "End matter",
+      "file": "chapters/02.json",
+      "firstSeq": 132,
+      "lastSeq": 132,
+      "pageCount": 1,
+      "plate": "img/p0132-1.jpg"
+    }
+  ],
+  "narration": {
+    "kind": "librivox",
+    "reader": "Mark F. Smith",
+    "project": "https://librivox.org/the-prophet-by-kahlil-gibran/",
+    "licence": "LibriVox recordings are in the public domain (version 1, solo reading)",
+    "recordings": {
+      "01": "https://archive.org/download/prophet1_1901_librivox/prophet1_01_gibran_64kb.mp3",
+      "02": "https://archive.org/download/prophet1_1901_librivox/prophet1_02_gibran_64kb.mp3",
+      "03": "https://archive.org/download/prophet1_1901_librivox/prophet1_03_gibran_64kb.mp3",
+      "04": "https://archive.org/download/prophet1_1901_librivox/prophet1_04_gibran_64kb.mp3",
+      "05": "https://archive.org/download/prophet1_1901_librivox/prophet1_05_gibran_64kb.mp3",
+      "06": "https://archive.org/download/prophet1_1901_librivox/prophet1_06_gibran_64kb.mp3",
+      "07": "https://archive.org/download/prophet1_1901_librivox/prophet1_07_gibran_64kb.mp3"
+    }
+  },
+  "music": {
+    "url": "audio/meditation-impromptu-01.mp3",
+    "title": "Meditation Impromptu 01",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Meditation_Impromptu_01_(ISRC_USUAN1100163).mp3",
+    "loop": true,
+    "duckVolume": 0.18
+  },
+  "credits": "credits.json",
+  "pipeline": "1"
+}

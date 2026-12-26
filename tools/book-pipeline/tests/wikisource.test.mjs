@@ -311,3 +311,87 @@ test("runBuild keeps hand-added files that have a credit entry, with their credi
   assert.deepEqual(again.errors, []);
   assert.equal(fs.existsSync(path.join(outDir, "audio/waltz.mp3")), false);
 });
+
+// Unit C3a: find a music file on Commons by search when its exact file name isn't known.
+test("client.findFile lists files by name prefix and returns the first that matches, or null", async () => {
+  const seen = [];
+  const fetchImpl = async (url) => {
+    const u = new URL(url);
+    seen.push(Object.fromEntries(u.searchParams));
+    return { ok: true, status: 200, json: async () => ({ query: { allimages: [{ name: "Meditation_Impromptu_01_(ISRC_USUAN1100161).mp3" }, { name: "Meditation_Impromptu_01_extra.ogg" }] } }) };
+  };
+  const client = createWikisourceClient({ site: "commons.wikimedia.org", fetchImpl, delayMs: 0 });
+  assert.equal(await client.findFile("Meditation Impromptu 01", "^Meditation Impromptu 01 \\(ISRC"), "Meditation Impromptu 01 (ISRC USUAN1100161).mp3");
+  assert.equal(seen[0].list, "allimages");
+  assert.equal(seen[0].aiprefix, "Meditation_Impromptu_01");
+  assert.equal(await client.findFile("x", "^Nothing"), null);
+});
+
+test("runBuild: a music search that finds nothing stops the build before any fetching", async () => {
+  const source = { id: "x", title: "X", wikisource: { title: "X" }, music: { file: "audio/m.mp3", title: "M", search: { query: "q", match: "^M" } } };
+  const commons = { findFile: async () => null };
+  await assert.rejects(runBuild({ source, client: {}, commons, outDir: "/nonexistent" }), /No Commons file matches the music search "q"/);
+});
+
+test("runBuild: a music search that matches names the file, then the build goes on", async () => {
+  const source = { id: "x", title: "X", wikisource: { title: "X" }, music: { file: "audio/m.mp3", title: "M", search: { query: "q", match: "^M" } } };
+  const logs = [];
+  const commons = { findFile: async () => "M (ISRC 1).mp3" };
+  const client = { chapterPages: async () => { throw new Error("stop here"); } };
+  await assert.rejects(runBuild({ source, client, commons, outDir: "/nonexistent", log: (m) => logs.push(m) }), /stop here/);
+  assert.ok(logs.includes("Music: M (ISRC 1).mp3"));
+});
+
+test("client waits and tries again when search is too busy", async () => {
+  const replies = [
+    { ok: true, status: 200, json: async () => ({ error: { code: "search-too-busy", info: "Search is currently too busy. Please try again later." } }) },
+    { ok: true, status: 200, json: async () => ({ query: { allimages: [{ name: "M_(ISRC_1).mp3" }] } }) },
+  ];
+  let n = 0;
+  const client = createWikisourceClient({ site: "s", delayMs: 0, retryBaseMs: 0, fetchImpl: async () => replies[n++] });
+  assert.equal(await client.findFile("q", "^M"), "M (ISRC 1).mp3");
+  assert.equal(n, 2);
+});
+
+test("runBuild: several music searches are tried in order until one finds a file", async () => {
+  const source = { id: "x", title: "X", wikisource: { title: "X" }, music: { file: "audio/m.mp3", title: "M", search: [{ query: "a", match: "^A" }, { query: "b", match: "^B" }] } };
+  const asked = [];
+  const commons = { findFile: async (q) => { asked.push(q); return q === "b" ? "B (ISRC 2).mp3" : null; } };
+  const client = { chapterPages: async () => { throw new Error("stop here"); } };
+  const logs = [];
+  await assert.rejects(runBuild({ source, client, commons, outDir: "/nonexistent", log: (m) => logs.push(m) }), /stop here/);
+  assert.deepEqual(asked, ["a", "b"]);
+  assert.ok(logs.includes("Music: B (ISRC 2).mp3"));
+});
+
+test("musicTitleFromFile drops the ISRC code and the extension", async () => {
+  const { musicTitleFromFile } = await import("../lib/pipeline.mjs");
+  assert.equal(musicTitleFromFile("Dark Walk (ISRC USUAN1100123).mp3"), "Dark Walk");
+  assert.equal(musicTitleFromFile("Lightless_Dawn.ogg"), "Lightless Dawn");
+});
+
+// Unit C4: when a work's main Wikisource page lists several editions, the source names the scan,
+// and the build finds the main page that transcludes that scan's pages.
+test("client.workForIndex finds the main page whose chapters transclude the scan", async () => {
+  const fetchImpl = async (url) => {
+    const u = new URL(url);
+    const t = u.searchParams.get("titles");
+    const n = Number(t.split("/").pop());
+    const pages = [{ title: t, transcludedin: n === 30 ? [{ ns: 0, title: "The Hound of the Baskervilles (Newnes)/Chapter 3" }, { ns: 0, title: "The Hound of the Baskervilles (Newnes)/Chapter 3" }] : [] }];
+    return { ok: true, status: 200, json: async () => ({ query: { pages } }) };
+  };
+  const client = createWikisourceClient({ site: "s", fetchImpl, delayMs: 0 });
+  assert.equal(await client.workForIndex("Hound of Baskervilles.djvu", [10, 30, 60]), "The Hound of the Baskervilles (Newnes)");
+  const none = createWikisourceClient({ site: "s", delayMs: 0, fetchImpl: async (url) => ({ ok: true, status: 200, json: async () => ({ query: { pages: [{ title: new URL(url).searchParams.get("titles") }] } }) }) });
+  assert.equal(await none.workForIndex("X.djvu", [5]), null);
+});
+
+test("runBuild: a source that names only the scan reads the main page found for it", async () => {
+  const source = { id: "x", title: "X", wikisource: { index: "X.djvu" } };
+  let asked;
+  const client = { workForIndex: async () => "X (1902)", chapterPages: async (t) => { asked = t; throw new Error("stop here"); } };
+  await assert.rejects(runBuild({ source, client, outDir: "/nonexistent" }), /stop here/);
+  assert.equal(asked, "X (1902)");
+  const lost = { workForIndex: async () => null };
+  await assert.rejects(runBuild({ source, client: lost, outDir: "/nonexistent" }), /No Wikisource page transcludes X\.djvu/);
+});

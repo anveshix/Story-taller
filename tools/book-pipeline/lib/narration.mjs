@@ -69,7 +69,9 @@ export function pageTimings(pages, words, rec) {
     let total = 0;
     owner.forEach((s, k) => { if (s === p.seq) { total++; if (match[k] >= 0) idx.push(match[k]); } });
     const conf = total ? idx.length / total : 0;
-    const row = { seq: p.seq, words: total, conf, audio: null, firstHeard: idx.length ? heard[idx[0]].s : null };
+    // firstHeard counts only for a page that was clearly read (8+ of its words heard), so a title
+    // page sharing a word or two with the LibriVox intro isn't mistaken for the start of the reading.
+    const row = { seq: p.seq, words: total, conf, audio: null, firstHeard: idx.length >= 8 ? heard[idx[0]].s : null };
     if (conf >= MIN_CONF) {
       let start = heard[idx[0]].s;
       const end = heard[idx[idx.length - 1]].e;
@@ -135,20 +137,43 @@ export function applyNarration({ book, chapters, narration, transcripts }) {
     if (covered.has(c.chapter)) continue;
     for (const p of c.pages) { delete p.audio; delete p.voice; if (p.text) p.voice = "device"; }
   }
+  // A chapter read by more than one recording (Unit C3b) is shared: each recording takes the
+  // pages it reads, from the page after the last one the previous recording read.
+  const readers = new Map();
+  for (const r of narration.recordings) for (const n of r.chapters) readers.set(n, (readers.get(n) || 0) + 1);
+  const sharedChapter = (r) => r.chapters.some((n) => readers.get(n) > 1);
+  for (const r of narration.recordings) for (const n of r.chapters) for (const p of byN.get(n)?.pages || []) { delete p.audio; delete p.voice; }
+  let cursor = 0; // last page seq a recording of a shared chapter read
+  const claimed = new Set();
   for (const r of narration.recordings) {
-    const pages = r.chapters.flatMap((n) => byN.get(n)?.pages || []);
-    for (const p of pages) { delete p.audio; delete p.voice; }
+    const shared = sharedChapter(r);
+    let pages = r.chapters.flatMap((n) => byN.get(n)?.pages || []);
+    if (shared) pages = pages.filter((p) => p.seq > cursor && !claimed.has(p.seq));
     const words = transcripts[r.id];
     if (!words) {
       missing.push(r.id);
-      for (const p of pages) if (p.text) p.voice = "device";
+      if (!shared) for (const p of pages) if (p.text) p.voice = "device";
       continue;
     }
-    for (const [seq, t] of pageTimings(pages, words, r.id)) {
+    const timings = pageTimings(pages, words, r.id);
+    let last = Infinity;
+    if (shared) {
+      last = 0;
+      for (const [seq, t] of timings) if (t.audio && !t.audio.fill && seq > last) last = seq;
+    }
+    for (const [seq, t] of timings) {
+      if (seq > last) continue; // left for the next recording
       const p = pages.find((x) => x.seq === seq);
       Object.assign(p, t);
+      claimed.add(seq);
       if (t.audio) narrated++;
     }
+    if (shared && last) cursor = last;
+  }
+  // pages of a shared chapter that no recording read stay with the device voice
+  for (const r of narration.recordings) {
+    if (!sharedChapter(r)) continue;
+    for (const n of r.chapters) for (const p of byN.get(n)?.pages || []) if (p.text && !p.audio && !p.voice) p.voice = "device";
   }
   return { missing, narrated };
 }

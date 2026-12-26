@@ -1,0 +1,208 @@
+{
+  "id": "hound-1902",
+  "title": "The Hound of the Baskervilles",
+  "author": "Arthur Conan Doyle",
+  "illustrator": "Sidney Paget",
+  "lang": "en",
+  "year": "1902",
+  "edition": {
+    "label": "George Newnes, London, 1902 (Wikisource scan)",
+    "scan": "Hound of Baskervilles.djvu",
+    "scanUrl": "https://commons.wikimedia.org/wiki/File:Hound_of_Baskervilles.djvu",
+    "pages": 408
+  },
+  "pagination": "original",
+  "textSha256": "514bb0fa23e04b9108488dd029e45178cfbcaccb8480dc3aa80ddee08cc4e75f",
+  "charCount": 322293,
+  "wordCount": 61147,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Opening pages",
+      "file": "chapters/01.json",
+      "firstSeq": 1,
+      "lastSeq": 14,
+      "pageCount": 14,
+      "plate": "img/p0001-1.jpg"
+    },
+    {
+      "n": 3,
+      "title": "Chapter I: Mr. Sherlock Holmes",
+      "file": "chapters/03.json",
+      "firstSeq": 15,
+      "lastSeq": 29,
+      "pageCount": 15,
+      "plate": null
+    },
+    {
+      "n": 4,
+      "title": "Chapter II: The Curse of the Baskervilles",
+      "file": "chapters/04.json",
+      "firstSeq": 30,
+      "lastSeq": 54,
+      "pageCount": 25,
+      "plate": "img/p0039-1.jpg"
+    },
+    {
+      "n": 5,
+      "title": "Chapter III: The Problem",
+      "file": "chapters/05.json",
+      "firstSeq": 55,
+      "lastSeq": 73,
+      "pageCount": 19,
+      "plate": null
+    },
+    {
+      "n": 6,
+      "title": "Chapter IV: Sir Henry Baskerville",
+      "file": "chapters/06.json",
+      "firstSeq": 74,
+      "lastSeq": 102,
+      "pageCount": 29,
+      "plate": "img/p0075-1.jpg"
+    },
+    {
+      "n": 7,
+      "title": "Chapter V: Three Broken Threads",
+      "file": "chapters/07.json",
+      "firstSeq": 103,
+      "lastSeq": 126,
+      "pageCount": 24,
+      "plate": "img/p0105-1.jpg"
+    },
+    {
+      "n": 8,
+      "title": "Chapter VI: Baskerville Hall",
+      "file": "chapters/08.json",
+      "firstSeq": 127,
+      "lastSeq": 149,
+      "pageCount": 23,
+      "plate": "img/p0141-1.jpg"
+    },
+    {
+      "n": 9,
+      "title": "Chapter VII: The Stapletons of Merripit House",
+      "file": "chapters/09.json",
+      "firstSeq": 150,
+      "lastSeq": 179,
+      "pageCount": 30,
+      "plate": null
+    },
+    {
+      "n": 10,
+      "title": "Chapter VIII: First Report of Dr. Watson",
+      "file": "chapters/10.json",
+      "firstSeq": 180,
+      "lastSeq": 199,
+      "pageCount": 20,
+      "plate": "img/p0185-1.jpg"
+    },
+    {
+      "n": 11,
+      "title": "Chapter IX: Second Report of Dr. Watson",
+      "file": "chapters/11.json",
+      "firstSeq": 200,
+      "lastSeq": 241,
+      "pageCount": 42,
+      "plate": "img/p0233-1.jpg"
+    },
+    {
+      "n": 12,
+      "title": "Chapter X: Extract from the Diary of Dr. Watson",
+      "file": "chapters/12.json",
+      "firstSeq": 242,
+      "lastSeq": 263,
+      "pageCount": 22,
+      "plate": null
+    },
+    {
+      "n": 13,
+      "title": "Chapter XI: The Man on the Tor",
+      "file": "chapters/13.json",
+      "firstSeq": 264,
+      "lastSeq": 292,
+      "pageCount": 29,
+      "plate": "img/p0283-1.jpg"
+    },
+    {
+      "n": 14,
+      "title": "Chapter XII: Death on the Moor",
+      "file": "chapters/14.json",
+      "firstSeq": 293,
+      "lastSeq": 324,
+      "pageCount": 32,
+      "plate": "img/p0295-1.jpg"
+    },
+    {
+      "n": 15,
+      "title": "Chapter XIII: Fixing the Nets",
+      "file": "chapters/15.json",
+      "firstSeq": 325,
+      "lastSeq": 346,
+      "pageCount": 22,
+      "plate": null
+    },
+    {
+      "n": 16,
+      "title": "Chapter XIV: The Hound of the Baskervilles",
+      "file": "chapters/16.json",
+      "firstSeq": 347,
+      "lastSeq": 379,
+      "pageCount": 33,
+      "plate": "img/p0347-1.jpg"
+    },
+    {
+      "n": 17,
+      "title": "Chapter XV: A Retrospection",
+      "file": "chapters/17.json",
+      "firstSeq": 380,
+      "lastSeq": 403,
+      "pageCount": 24,
+      "plate": null
+    },
+    {
+      "n": 18,
+      "title": "End matter",
+      "file": "chapters/18.json",
+      "firstSeq": 404,
+      "lastSeq": 408,
+      "pageCount": 5,
+      "plate": null
+    }
+  ],
+  "narration": {
+    "kind": "librivox",
+    "reader": "Laurie Anne Walden",
+    "project": "https://librivox.org/the-hound-of-the-baskervilles-by-arthur-conan-doyle/",
+    "licence": "LibriVox recordings are in the public domain (version 1, solo reading)",
+    "recordings": {
+      "10": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_10_doyle_64kb.mp3",
+      "11": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_11_doyle_64kb.mp3",
+      "12": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_12_doyle_64kb.mp3",
+      "13": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_13_doyle_64kb.mp3",
+      "14": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_14_doyle_64kb.mp3",
+      "15": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_15_doyle_64kb.mp3",
+      "01": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_01_doyle_64kb.mp3",
+      "02": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_02_doyle_64kb.mp3",
+      "03": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_03_doyle_64kb.mp3",
+      "04": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_04_doyle_64kb.mp3",
+      "05": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_05_doyle_64kb.mp3",
+      "06": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_06_doyle_64kb.mp3",
+      "07": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_07_doyle_64kb.mp3",
+      "08": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_08_doyle_64kb.mp3",
+      "09": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_09_doyle_64kb.mp3"
+    }
+  },
+  "music": {
+    "url": "audio/hound-music.mp3",
+    "title": "Lightless Dawn",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lightless_Dawn_(ISRC_USUAN1100655).mp3",
+    "loop": true,
+    "duckVolume": 0.18
+  },
+  "credits": "credits.json",
+  "pipeline": "1"
+}

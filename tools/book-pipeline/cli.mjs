@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createWikisourceClient } from "./lib/wikisource.mjs";
-import { runBuild, runVerify, runNarrate } from "./lib/pipeline.mjs";
+import { runBuild, runVerify, runNarrate, runImport } from "./lib/pipeline.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
@@ -22,8 +22,15 @@ function show(name, r) {
 
 if (cmd === "build" && id) {
   const source = JSON.parse(fs.readFileSync(path.join(here, "sources", `${id}.json`), "utf8"));
+  if (source.from?.fullJson) {
+    // Unit C8: no scan of this text exists; the book folder is made from its Project Gutenberg file.
+    const result = runImport({ source: { ...source, from: { ...source.from, fullJson: path.join(root, source.from.fullJson) } }, outDir: path.join(booksDir, id), log: (m) => console.log(m) });
+    show(id, result);
+    process.exit(result.errors.length ? 1 : 0);
+  }
   const client = createWikisourceClient({ site: source.wikisource.site, log: (m) => console.log(m) });
-  const result = await runBuild({ source, client, outDir: path.join(booksDir, id), log: (m) => console.log(m) });
+  const commons = createWikisourceClient({ site: "commons.wikimedia.org", log: (m) => console.log(m) });
+  const result = await runBuild({ source, client, commons, outDir: path.join(booksDir, id), log: (m) => console.log(m) });
   show(id, result);
   process.exit(result.errors.length ? 1 : 0);
 } else if (cmd === "narrate" && id) {

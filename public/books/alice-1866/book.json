@@ -172,7 +172,16 @@
       "09": "https://archive.org/download/alice_wonderland_0711_librivox/alice_09_carroll_64kb.mp3"
     }
   },
-  "music": null,
+  "music": {
+    "url": "audio/fairytale-waltz.mp3",
+    "title": "Fairytale Waltz",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fairytale_Waltz_(ISRC_USUAN1100232).mp3",
+    "loop": true,
+    "duckVolume": 0.18
+  },
   "credits": "credits.json",
   "pipeline": "1"
 }

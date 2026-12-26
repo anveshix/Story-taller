@@ -1,17 +1,33 @@
 # Changelog (परिवर्तन सूची)
 
-## Unreleased — every book complete (हर पुस्तक पूरी)
+## v1.5.0 — four books complete (चार पुस्तकें पूरी) (Dec 26, 2026)
 
 ### Added
+- **The Prophet** (1926 Knopf printing): all 132 scan pages, Kahlil Gibran's own drawings, the
+  music bed Meditation Impromptu 01, and Mark F. Smith's LibriVox reading on 97 of 108 text pages.
+- **The Hound of the Baskervilles** (1902 Newnes first edition): all 408 scan pages, Sidney Paget's
+  pictures, the music bed Lightless Dawn, and Laurie Anne Walden's reading on 353 of 381 text pages.
+- **Siddhartha** (Project Gutenberg #2500 translation, no scan of it exists): all 386 pages and 35
+  pictures, with Adrian Praetzellis's reading on 384 of 386 pages.
+- **Alice** now plays its music bed in the complete edition too.
+- Each of these opens from its classic on the shelf; there is one copy of each book.
 - Shelf completeness check (C1): `npm run books:shelf` lists, for every book on the shelf, what is
-  missing among pages, pictures, music and narration, and writes `docs/shelf-completeness.md`.
-  `test/shelfCompleteness.test.mjs` keeps the list true as each book is finished.
-- Link check (C2): the Media licence check now also loads every remote picture and narration track
-  and fails on any that doesn't load.
+  missing among pages, pictures, music and narration, in `docs/shelf-completeness.md`.
+- Link check (C2): the Media licence check also confirms every remote picture and track loads.
+- Checks workflow: type check, app tests, pipeline tests and build on every pull request.
+- Pipeline: a book's own music bed (from Commons or the repo), books named by their scan, books
+  kept as a Project Gutenberg text, extra pictures placed in chapters, and recordings that read one
+  long chapter in turn.
 
 ### Fixed
 - 61 picture links in Alice and Pride and Prejudice pointed to `thumb.wikimedia.org`, which serves
-  no images; they now point to the original files on Wikimedia Commons.
+  no images; they now point to the original files.
+- The narration step only ever ran for Alice; it now runs for every built book.
+- The Prophet's two old tests checked a file that was never in the repo, so the app suite never
+  passed; all 112 app tests pass now.
+
+### Changed
+- Siddhartha's pictures are re-saved at JPEG quality 82 (21 MB to 11 MB) to fit the 25 MB book limit.
 
 ## v1.4.0 — Alice read aloud by a person (Dec 26, 2026)
 

@@ -15,6 +15,13 @@
     "us": "Published 1866, before 1931: public domain in the US",
     "images": "John Tenniel's original 1866 illustrations: public domain"
   },
+  "music": {
+    "commons": "Fairytale Waltz (ISRC USUAN1100232).mp3",
+    "file": "audio/fairytale-waltz.mp3",
+    "title": "Fairytale Waltz",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "duckVolume": 0.18
+  },
   "narration": {
     "kind": "librivox",
     "reader": "Peter Yearsley",

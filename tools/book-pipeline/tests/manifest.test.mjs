@@ -259,3 +259,31 @@ test("verifyBook: pages timed from their neighbours are one warning, not a low-c
   assert.ok(r.warnings.includes("1 page timed from the pages around it (the transcript missed its words)"));
   assert.ok(!r.warnings.some((w) => /needs TTS/.test(w)));
 });
+
+// Unit C3a (Dec 26): a book's own music bed, fetched from Commons, credited and set in book.json.
+test("buildBook: a music bed from Commons is downloaded, credited and set on the book", () => {
+  const music = { commons: "Fairytale Waltz (ISRC USUAN1100232).mp3", file: "audio/fairytale-waltz.mp3", title: "Fairytale Waltz", artist: "Kevin MacLeod (incompetech.com)", duckVolume: 0.18 };
+  const info = new Map([...imageInfo, ["Fairytale Waltz (ISRC USUAN1100232).mp3", { url: "https://upload.example/w.mp3", thumbUrl: "https://upload.example/speaker.png", descriptionUrl: "https://commons.example/File:Fairytale_Waltz.mp3", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0/", artist: "Kevin MacLeod" }]]);
+  const { book, credits, downloads } = buildBook({ source: { ...source, music }, plan, pageCount: 4, pages, imageInfo: info });
+  assert.deepEqual(book.music, { url: "audio/fairytale-waltz.mp3", title: "Fairytale Waltz", artist: "Kevin MacLeod (incompetech.com)", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0/", source: "https://commons.example/File:Fairytale_Waltz.mp3", loop: true, duckVolume: 0.18 });
+  assert.ok(downloads.some((d) => d.path === "audio/fairytale-waltz.mp3" && d.url === "https://upload.example/w.mp3"), "the audio file itself, not its icon");
+  const c = credits.files.find((f) => f.path === "audio/fairytale-waltz.mp3");
+  assert.equal(c.license, "CC BY 3.0");
+  assert.equal(c.author, "Kevin MacLeod (incompetech.com)");
+});
+
+test("buildBook: a music bed that is missing on Commons or not free to reuse stops the build", () => {
+  const music = { commons: "Song.mp3", file: "audio/song.mp3", title: "Song" };
+  assert.throws(() => buildBook({ source: { ...source, music }, plan, pageCount: 4, pages, imageInfo }), /no licence for music Song.mp3/);
+  for (const lic of ["CC BY-SA 4.0", "CC BY-NC 3.0", "CC BY-ND 4.0"]) {
+    const info = new Map([...imageInfo, ["Song.mp3", { url: "u", descriptionUrl: "d", license: lic }]]);
+    assert.throws(() => buildBook({ source: { ...source, music }, plan, pageCount: 4, pages, imageInfo: info }), /not public domain, CC0 or CC BY/);
+  }
+});
+
+test("buildBook: a work kept on one page is one chapter named after the book", () => {
+  const one = { index: plan.index, chapters: [{ n: 1, title: "Opening pages", source: "Demo Book (1866)", from: 2, to: 4 }] };
+  const pg = pages.map((p) => ({ ...p, chapter: p.seq === 1 ? 0 : 1 }));
+  const { book } = buildBook({ source, plan: one, pageCount: 4, pages: pg, imageInfo });
+  assert.deepEqual(book.chapters.map((c) => c.title), ["Front matter", "Demo Book"]);
+});

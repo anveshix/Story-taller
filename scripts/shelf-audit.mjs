@@ -22,12 +22,18 @@ export function runShelfAudit() {
     books.push(auditLibraryBook({ meta, chapters, exists }));
   }
   const fulls = new Map(ALL_CLASSIC_STORYBOOKS.map((s) => [s.id, FULL_BOOK_URLS[s.id] ? readJson(FULL_BOOK_URLS[s.id].replace(/^\.\//, "")) : null]));
+  // Unit C9: a classic that opens its complete edition is checked through that edition above.
+  const opensComplete = new Set(LIBRARY_BOOKS.map((b) => b.classicId).filter(Boolean));
   const musicUsers = {};
   for (const s of ALL_CLASSIC_STORYBOOKS) {
+    if (opensComplete.has(s.id)) continue;
     const m = fulls.get(s.id)?.music?.url || s.backgroundMusicUrl;
     if (m) (musicUsers[m] ||= []).push(s.id);
   }
-  for (const s of ALL_CLASSIC_STORYBOOKS) books.push(auditClassic({ storybook: s, full: fulls.get(s.id), exists, musicUsers }));
+  for (const s of ALL_CLASSIC_STORYBOOKS) {
+    if (opensComplete.has(s.id)) continue;
+    books.push(auditClassic({ storybook: s, full: fulls.get(s.id), exists, musicUsers }));
+  }
   return books;
 }
 

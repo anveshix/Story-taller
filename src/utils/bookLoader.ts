@@ -11,6 +11,8 @@ export interface LibraryBookEntry {
   pages: number;
   coverId: string;
   summary: string;
+  /** Unit C9: the classic on the shelf that opens this complete edition (presets.ts id). */
+  classicId?: string;
 }
 
 /** Books built by tools/book-pipeline and committed under public/books/. */
@@ -23,6 +25,37 @@ export const LIBRARY_BOOKS: LibraryBookEntry[] = [
     pages: 228,
     coverId: "rose",
     summary: "The complete 1866 Macmillan edition, page by page, with all of John Tenniel's illustrations.",
+    classicId: "03_alice_in_wonderland",
+  },
+  {
+    id: "the-prophet-1926",
+    title: "The Prophet",
+    author: "Kahlil Gibran",
+    year: "1923",
+    pages: 132,
+    coverId: "rose",
+    summary: "The complete Knopf edition, page by page, with Kahlil Gibran's own twelve drawings.",
+    classicId: "06_the_prophet",
+  },
+  {
+    id: "hound-1902",
+    title: "The Hound of the Baskervilles",
+    author: "Arthur Conan Doyle",
+    year: "1902",
+    pages: 408,
+    coverId: "rose",
+    summary: "The complete 1902 Newnes first edition, page by page, with Sidney Paget's illustrations.",
+    classicId: "02_hound_of_the_baskervilles",
+  },
+  {
+    id: "siddhartha-1922",
+    title: "Siddhartha",
+    author: "Hermann Hesse",
+    year: "1922",
+    pages: 386,
+    coverId: "rose",
+    summary: "The complete free English translation (Project Gutenberg #2500), read aloud by Adrian Praetzellis.",
+    classicId: "07_siddhartha",
   },
 ];
 
@@ -46,6 +79,7 @@ export interface LibraryBookMeta {
   edition: { label: string; scan: string; pages: number; scanUrl?: string };
   chapters: LibraryChapterMeta[];
   narration?: { kind: string; reader?: string; project?: string; recordings: Record<string, string> };
+  music?: { url: string; title: string; artist: string; license: string; licenseUrl?: string; source?: string; loop?: boolean; duckVolume?: number } | null;
 }
 
 export interface LibraryImage {
@@ -162,7 +196,13 @@ export function bookToStorybook(meta: LibraryBookMeta, chapters: LibraryChapter[
     sourceType: "classic-adaptation",
     visualStyle: meta.illustrator ? `Original illustrations by ${meta.illustrator}` : "Original edition",
     mood: "",
-    musicPrompt: "",
+    musicPrompt: meta.music?.title || "",
+    // Unit C3a: the book's own music bed (CC BY music is credited next to the MUSIC button).
+    backgroundMusicUrl: meta.music?.url ? baseUrl + meta.music.url : undefined,
+    musicAttribution: meta.music
+      ? `${meta.music.title} — ${meta.music.artist} · ${meta.music.license} · Wikimedia Commons`
+      : undefined,
+    musicDuckVolume: meta.music?.duckVolume,
     coverImagePrompt: meta.title,
     coverImageUrl: cover ? baseUrl + cover : undefined,
     narrationCredit: meta.narration?.reader
@@ -173,8 +213,8 @@ export function bookToStorybook(meta: LibraryBookMeta, chapters: LibraryChapter[
       cli: "node tools/book-pipeline/cli.mjs",
       writer: "Original text (Wikisource, page by page)",
       illustrator: meta.illustrator || "Original edition",
-      narrator: "Browser voice (until recorded narration is added)",
-      composer: "None yet",
+      narrator: meta.narration?.reader ? `${meta.narration.reader} (LibriVox)` : "Browser voice",
+      composer: meta.music ? `${meta.music.title} — ${meta.music.artist}` : "None",
     },
     characters: [
       { id: "narrator", name: "Narrator", role: "Literary Narration", description: "Reader", voiceName: "Kore", voiceStyle: "calm, clear" },

@@ -1,0 +1,139 @@
+{
+  "chapter": 1,
+  "title": "Opening pages",
+  "pages": [
+    {
+      "seq": 1,
+      "printed": "Cover",
+      "kind": "plate",
+      "quality": 4,
+      "text": "",
+      "images": [
+        {
+          "src": "img/p0001-1.jpg",
+          "alt": "Illustration on page Cover",
+          "caption": "",
+          "credit": "img/p0001-1.jpg"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 3,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 4,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 5,
+      "printed": "i",
+      "kind": "text",
+      "quality": 4,
+      "text": "THE\n\nHOUND OF THE BASKERVILLES",
+      "images": [],
+      "voice": "device"
+    },
+    {
+      "seq": 6,
+      "printed": "ii",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 7,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 8,
+      "printed": "Frontispiece",
+      "kind": "text",
+      "quality": 4,
+      "text": "Frontispiece.\n\nTHE SHADOW OF SHERLOCK HOLMES.",
+      "images": [
+        {
+          "src": "img/p0008-1.jpg",
+          "alt": "Illustration on page Frontispiece",
+          "caption": "",
+          "credit": "img/p0008-1.jpg"
+        }
+      ],
+      "voice": "device"
+    },
+    {
+      "seq": 9,
+      "printed": "iii",
+      "kind": "text",
+      "quality": 4,
+      "text": "THE HOUND OF THE\n\nBASKERVILLES\n\nANOTHER ADVENTURE OF\n\nSHERLOCK HOLMES\n\nBY\n\nA. CONAN DOYLE\n\nAUTHOR OF\n\n\"MICAH CLARKE,\" \"THE WHITE COMPANY,\" \"RODNEY STONE,\"\n\n\"UNCLE BERNAC,\" ETC.\n\nLONDON\n\nGEORGE NEWNES, LIMITED\n\nSOUTHAMPTON STREET, STRAND\n\n1902",
+      "images": [],
+      "voice": "device"
+    },
+    {
+      "seq": 10,
+      "printed": "iv",
+      "kind": "text",
+      "quality": 4,
+      "text": "By the Same Author.\n\nMICAH CLARKE.\n\nTHE WHITE COMPANY.\n\nRODNEY STONE.\n\nUNCLE BERNAC: A Memory of the Empire.\n\nTHE TRAGEDY OF THE KOROSKO.\n\nTHE REFUGEES.\n\nTHE GREAT SHADOW.\n\nADVENTURES OF SHERLOCK HOLMES.\n\nMEMOIRS OF SHERLOCK HOLMES.\n\nTHE SIGN OF FOUR.\n\nA STUDY IN SCARLET.\n\nTHE FIRM OF GIRDLESTONE.\n\nTHE PARASITE.\n\nEXPLOITS OF BRIGADIER GERARD.\n\nCAPTAIN OF THE \"POLESTAR.\"\n\nROUND THE RED LAMP.\n\nTHE STARK MUNRO LETTERS.\n\nTHE DOINGS OF RAFFLES HAW.\n\nSONGS OF ACTION.\n\nA DUET.\n\nTHE GREEN FLAG.",
+      "images": [],
+      "voice": "device"
+    },
+    {
+      "seq": 11,
+      "printed": "v",
+      "kind": "text",
+      "quality": 4,
+      "text": "My dear Robinson,\n\nIt was to your account of a West-Country legend that this tale owes its inception. For this and for your help in the details all thanks.\n\nYours most truly,\nA. CONAN DOYLE.\n\nHindhead,\nHaslemere.",
+      "images": [],
+      "voice": "device"
+    },
+    {
+      "seq": 12,
+      "printed": "vi",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 13,
+      "printed": "vii",
+      "kind": "text",
+      "quality": 4,
+      "text": "CONTENTS\n\nchapter page\n\nI\n\nMr. Sherlock Holmes\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n14\n\nII\n\nThe Curse of the Baskervilles\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n16\n\nIII\n\nThe Problem\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n39\n\nIV\n\nSir Henry Baskerville\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n58\n\nV\n\nThree Broken Threads\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n83\n\nVI\n\nBaskerville Hall\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n105\n\nVII\n\nThe Stapletons of Merripit House\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n126\n\nVIII\n\nFirst Report of Dr. Watson\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n156\n\nIX\n\nSecond Report of Dr. Watson\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n172\n\nX\n\nExtract from the Diary of Dr. Watson\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n210\n\nXI\n\nThe Man on the Tor\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n232\n\nXII\n\nDeath on the Moor\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n259\n\nXIII\n\nFixing the Nets\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n289\n\nXIV\n\nThe Hound of the Baskervilles\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n311\n\nXV\n\nA Retrospection\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n336",
+      "images": [],
+      "voice": "device"
+    },
+    {
+      "seq": 14,
+      "printed": "viii",
+      "kind": "text",
+      "quality": 4,
+      "text": "LIST OF ILLUSTRATIONS\n\nThe Shadow of Sherlock Holmes Frontispiece\n\nto face page\n\nThere in the Centre lay the Unhappy Maid where she had fallen 24\n\nSir Henry Baskerville 58\n\n“There's our Man, Watson! come along” 76\n\nHe held an Old, Dusty Boot in one of his Hands 84\n\n“Welcome, Sir Henry!” 118\n\nHe took us to show us the Spot 160\n\nThe Yew Alley 164\n\nOver the Rocks was thrust out an Evil Yellow Face 204\n\nI saw the Figure of a Man upon the Tor 208\n\nFrankland clapped his Eye to it, and gave a Cry of Satisfaction 250\n\nThere he sat upon a Stone 260\n\nThe Hound of the Baskervilles 310\n\nHe looked round him in Surprise 318\n\nHolmes emptied Five Barrels of his Revolver into the Creature's Side 322\n\nMrs. Stapleton sank upon the Floor 328",
+      "images": [],
+      "voice": "device"
+    }
+  ]
+}

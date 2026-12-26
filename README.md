@@ -51,6 +51,12 @@ Spec: [`docs/specs/book-pipeline.md`](docs/specs/book-pipeline.md). Review check
 | Build it | `npm run books:build -- <id>` (or push to a `books/**` branch; the **Book pipeline** workflow builds and commits it) |
 | Check it | `npm run books:verify` (every scan page present, text checksum, every file credited) |
 | Unit tests | `npm run test:books` (coverage gate 80%) |
+| Shelf check | `npm run books:shelf` (what each shelf book still lacks: pages, pictures, music, narration) |
+
+A source can name its Wikisource page (`wikisource.title`) or only its scan (`wikisource.index`),
+or, for a text with no scan, a Project Gutenberg file (`from.fullJson`). `music` takes a Commons
+file or a file already in the repo with its credit; `extraImages` places pictures of our own in a
+chapter.
 
 Output lives in `public/books/<id>/`: `book.json`, `chapters/NN.json`, `img/`, `credits.json` and
 `coverage-report.md`. Music beds or other files added by hand stay through rebuilds if they have a

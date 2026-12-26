@@ -34,6 +34,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -49,7 +50,28 @@ jobs:
           if [ -n "${{ github.event.inputs.book }}" ]; then
             ids="${{ github.event.inputs.book }}"
           else
-            ids=$(ls tools/book-pipeline/sources/*.json | xargs -n1 basename | sed 's/\.json$//')
+            # Build a book when its source changed in this push, when it isn't built yet, or when
+            # its last build didn't pass (a resumed download, say). A change to the pipeline's own
+            # code rebuilds every book.
+            all=$(ls tools/book-pipeline/sources/*.json | xargs -n1 basename | sed 's/\.json$//')
+            before="${{ github.event.before }}"
+            changed=""
+            if [ -n "$before" ] && git cat-file -e "$before" 2>/dev/null; then
+              changed=$(git diff --name-only "$before" HEAD)
+            fi
+            if [ -z "$changed" ] || echo "$changed" | grep -qE '^tools/book-pipeline/(lib/(manifest|pipeline|structure|text|wikisource|verify)\.mjs|cli\.mjs)$'; then
+              ids="$all"
+            else
+              ids=""
+              for id in $all; do
+                if echo "$changed" | grep -qx "tools/book-pipeline/sources/$id.json" \
+                  || [ ! -f "public/books/$id/book.json" ] \
+                  || ! grep -q "PASS" "public/books/$id/coverage-report.md" 2>/dev/null; then
+                  ids="$ids $id"
+                fi
+              done
+            fi
+            echo "Books to build:${ids:- none}"
           fi
           status=0
           for id in $ids; do

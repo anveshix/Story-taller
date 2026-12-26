@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { planChapters, parsePagelist, buildPages } from "./structure.mjs";
 import { buildBook, canonicalText } from "./manifest.mjs";
+import { importFullBook } from "./importFull.mjs";
 import { verifyBook, coverageReport } from "./verify.mjs";
 import { normalise, sha256 } from "./text.mjs";
 import { applyNarration } from "./narration.mjs";
@@ -75,7 +76,29 @@ function handAddedCredits(outDir, pipelineFiles) {
   );
 }
 
-export async function runBuild({ source, client, outDir, fetchImpl = globalThis.fetch, log = () => {}, download = {} }) {
+/** "Dark Walk (ISRC USUAN1100123).mp3" → "Dark Walk" */
+export function musicTitleFromFile(name) {
+  return String(name).replace(/\s*\(ISRC[^)]*\)/i, "").replace(/\.[a-z0-9]+$/i, "").replace(/_/g, " ").trim();
+}
+
+export async function runBuild({ source, client, commons = client, outDir, fetchImpl = globalThis.fetch, log = () => {}, download = {} }) {
+  // Unit C3a: a music bed named by a Commons search is resolved to its file name first.
+  if (source.music?.search && !source.music.commons) {
+    // One search, or several in order of preference: the first that finds a file wins.
+    const tries = [].concat(source.music.search);
+    let name = null;
+    for (const t of tries) if (!name) name = await commons.findFile(t.query, t.match);
+    if (!name) throw new Error(`No Commons file matches the music search "${tries.map((t) => t.query).join('" or "')}"`);
+    log(`Music: ${name}`);
+    // An unnamed track takes its title from the file: "Dark Walk (ISRC USUAN1100123).mp3" → "Dark Walk".
+    const title = source.music.title || musicTitleFromFile(name);
+    source = { ...source, music: { ...source.music, commons: name, title } };
+  }
+  if (!source.wikisource.title && source.wikisource.index) {
+    const title = await client.workForIndex(source.wikisource.index);
+    if (!title) throw new Error(`No Wikisource page transcludes ${source.wikisource.index}`);
+    source = { ...source, wikisource: { ...source.wikisource, title } };
+  }
   log(`Reading chapter pages of "${source.wikisource.title}"`);
   const subpages = await client.chapterPages(source.wikisource.title);
   const plan = planChapters(subpages);
@@ -90,6 +113,7 @@ export async function runBuild({ source, client, outDir, fetchImpl = globalThis.
   const sourceSha = sha256(normalise(canonicalText(pages)));
 
   const files = pages.flatMap((p) => p.images.map((i) => i.file));
+  if (source.music?.commons) files.push(source.music.commons); // Unit C3a
   const imageInfo = files.length ? await client.imageInfo(files) : new Map();
   const { book, chapterFiles, credits, downloads } = buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl });
 
@@ -125,6 +149,22 @@ export async function runBuild({ source, client, outDir, fetchImpl = globalThis.
   fs.writeFileSync(path.join(outDir, "coverage-report.md"), coverageReport(b2, result));
   log(`Verify: ${result.errors.length} errors, ${result.warnings.length} warnings`);
   return result;
+}
+
+/**
+ * Unit C8: a book kept as a Project Gutenberg text (source.from.fullJson) is written into its
+ * book folder from that file, then checked. Pictures and music already in the folder stay.
+ */
+export function runImport({ source, outDir, log = () => {} }) {
+  const full = JSON.parse(fs.readFileSync(source.from.fullJson, "utf8"));
+  const { book, chapterFiles, credits } = importFullBook({ source, full });
+  fs.mkdirSync(outDir, { recursive: true });
+  for (const f of readTree(outDir)) if (/^chapters\//.test(f)) fs.rmSync(path.join(outDir, f));
+  writeJson(path.join(outDir, "book.json"), book);
+  for (const [p, data] of Object.entries(chapterFiles)) writeJson(path.join(outDir, p), data);
+  writeJson(path.join(outDir, "credits.json"), credits);
+  log(`Imported ${book.edition.pages} pages in ${book.chapters.length} chapters from ${source.from.fullJson}`);
+  return runVerify(outDir, { writeReport: true });
 }
 
 /**

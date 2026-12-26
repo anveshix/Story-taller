@@ -15,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       book:
-        description: "Book id (file name in tools/book-pipeline/sources without .json)"
-        required: true
-        default: "alice-1866"
+        description: "Book id (file name in tools/book-pipeline/sources without .json); empty for every book"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -28,27 +28,36 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BOOK: ${{ github.event.inputs.book || 'alice-1866' }}
+  BOOK: ${{ github.event.inputs.book || '' }}
 
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
       todo: ${{ steps.plan.outputs.todo }}
+      books: ${{ steps.plan.outputs.books }}
     steps:
       - uses: actions/checkout@v4
       - id: plan
         name: Recordings without a transcript
         run: |
           node -e '
+            // Every book with a narration block and a built folder (Unit C8: not only Alice).
             const fs = require("fs");
-            const id = process.env.BOOK;
-            const src = JSON.parse(fs.readFileSync(`tools/book-pipeline/sources/${id}.json`, "utf8"));
-            const todo = (src.narration?.recordings || [])
-              .filter((r) => !fs.existsSync(`tools/book-pipeline/cache/${id}/words-${r.id}.json`))
-              .map((r) => ({ id: r.id, url: r.url }));
-            console.log(`${todo.length} recordings to transcribe`);
+            const ids = process.env.BOOK ? [process.env.BOOK] : fs.readdirSync("tools/book-pipeline/sources").filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
+            const books = [];
+            const todo = [];
+            for (const id of ids) {
+              const src = JSON.parse(fs.readFileSync(`tools/book-pipeline/sources/${id}.json`, "utf8"));
+              if (!src.narration || !fs.existsSync(`public/books/${id}/book.json`)) continue;
+              books.push(id);
+              for (const r of src.narration.recordings) {
+                if (!fs.existsSync(`tools/book-pipeline/cache/${id}/words-${r.id}.json`)) todo.push({ book: id, id: r.id, url: r.url });
+              }
+            }
+            console.log(`${books.length} narrated books, ${todo.length} recordings to transcribe`);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `todo=${JSON.stringify(todo)}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `books=${books.join(" ")}\n`);
           '
 
   transcribe:
@@ -84,7 +93,7 @@ jobs:
         run: python tools/book-pipeline/align/transcribe.py --audio "$RUNNER_TEMP/rec.mp3" --out "words-${{ matrix.rec.id }}.json" --model base.en
       - uses: actions/upload-artifact@v4
         with:
-          name: words-${{ matrix.rec.id }}
+          name: words-${{ matrix.rec.book }}-${{ matrix.rec.id }}
           path: words-${{ matrix.rec.id }}.json
           retention-days: 7
 
@@ -104,25 +113,41 @@ jobs:
         continue-on-error: true  # chapters that failed to transcribe stay on the device voice
         with:
           pattern: words-*
-          merge-multiple: true
-          path: tools/book-pipeline/cache/${{ env.BOOK }}
+          path: ${{ runner.temp }}/words
+      - name: Put each transcript in its book's cache
+        if: needs.plan.outputs.todo != '[]'
+        run: |
+          # artifact folder words-<book>-<rec>/words-<rec>.json  →  cache/<book>/words-<rec>.json
+          for d in "$RUNNER_TEMP"/words/words-*; do
+            [ -d "$d" ] || continue
+            f=$(ls "$d"/words-*.json | head -1)
+            rec=$(basename "$f" .json); rec=${rec#words-}
+            name=$(basename "$d"); book=${name#words-}; book=${book%-$rec}
+            mkdir -p "tools/book-pipeline/cache/$book"
+            cp "$f" "tools/book-pipeline/cache/$book/"
+          done
       - name: Unit tests with coverage gate (≥ 80%)
         run: npm run test:books
-      - name: Match words to pages and check the book
+      - name: Match words to pages and check each book
         id: narrate
         run: |
           set +e
-          node tools/book-pipeline/cli.mjs narrate "$BOOK"
-          echo "status=$?" >> "$GITHUB_OUTPUT"
-          cat "public/books/$BOOK/coverage-report.md" >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          for id in ${{ needs.plan.outputs.books }}; do
+            echo "::group::Narrate $id"
+            node tools/book-pipeline/cli.mjs narrate "$id" || status=1
+            echo "::endgroup::"
+            cat "public/books/$id/coverage-report.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "status=$status" >> "$GITHUB_OUTPUT"
       - name: Commit transcripts and timings back to this branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p "tools/book-pipeline/cache/$BOOK"
-          git add -A "tools/book-pipeline/cache/$BOOK" "public/books/$BOOK"
+          mkdir -p tools/book-pipeline/cache
+          git add -A tools/book-pipeline/cache public/books
           if git diff --cached --quiet; then echo "No changes to commit"; else
-            git commit -m "books: narration timings for $BOOK (run ${{ github.run_number }})"
+            git commit -m "books: narration timings (run ${{ github.run_number }})"
             git pull --rebase && git push
           fi
       - name: Fail if the completeness check failed

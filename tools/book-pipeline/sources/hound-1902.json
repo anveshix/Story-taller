@@ -1,0 +1,152 @@
+{
+  "id": "hound-1902",
+  "title": "The Hound of the Baskervilles",
+  "author": "Arthur Conan Doyle",
+  "illustrator": "Sidney Paget",
+  "lang": "en",
+  "year": "1902",
+  "edition": "George Newnes, London, 1902 (Wikisource scan)",
+  "wikisource": {
+    "site": "en.wikisource.org",
+    "index": "Hound of Baskervilles.djvu"
+  },
+  "licence": {
+    "india": "Arthur Conan Doyle died 1930 and Sidney Paget died 1908: public domain in India (author death + 60 years)",
+    "us": "Published 1902, before 1931: public domain in the US",
+    "images": "Sidney Paget's original illustrations (he died 1908): public domain"
+  },
+  "music": {
+    "file": "audio/hound-music.mp3",
+    "title": "",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "duckVolume": 0.18,
+    "search": [
+      {
+        "query": "Lightless Dawn",
+        "match": "^Lightless Dawn \\(ISRC"
+      },
+      {
+        "query": "Dark Walk",
+        "match": "^Dark Walk \\(ISRC"
+      },
+      {
+        "query": "Ghost Story",
+        "match": "^Ghost Story \\(ISRC"
+      }
+    ]
+  },
+  "narration": {
+    "kind": "librivox",
+    "reader": "Laurie Anne Walden",
+    "project": "https://librivox.org/the-hound-of-the-baskervilles-by-arthur-conan-doyle/",
+    "archive": "hound_baskervilles_librivox",
+    "licence": "LibriVox recordings are in the public domain (version 1, solo reading)",
+    "recordings": [
+      {
+        "id": "01",
+        "chapters": [
+          3
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_01_doyle_64kb.mp3"
+      },
+      {
+        "id": "02",
+        "chapters": [
+          4
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_02_doyle_64kb.mp3"
+      },
+      {
+        "id": "03",
+        "chapters": [
+          5
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_03_doyle_64kb.mp3"
+      },
+      {
+        "id": "04",
+        "chapters": [
+          6
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_04_doyle_64kb.mp3"
+      },
+      {
+        "id": "05",
+        "chapters": [
+          7
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_05_doyle_64kb.mp3"
+      },
+      {
+        "id": "06",
+        "chapters": [
+          8
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_06_doyle_64kb.mp3"
+      },
+      {
+        "id": "07",
+        "chapters": [
+          9
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_07_doyle_64kb.mp3"
+      },
+      {
+        "id": "08",
+        "chapters": [
+          10
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_08_doyle_64kb.mp3"
+      },
+      {
+        "id": "09",
+        "chapters": [
+          11
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_09_doyle_64kb.mp3"
+      },
+      {
+        "id": "10",
+        "chapters": [
+          12
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_10_doyle_64kb.mp3"
+      },
+      {
+        "id": "11",
+        "chapters": [
+          13
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_11_doyle_64kb.mp3"
+      },
+      {
+        "id": "12",
+        "chapters": [
+          14
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_12_doyle_64kb.mp3"
+      },
+      {
+        "id": "13",
+        "chapters": [
+          15
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_13_doyle_64kb.mp3"
+      },
+      {
+        "id": "14",
+        "chapters": [
+          16
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_14_doyle_64kb.mp3"
+      },
+      {
+        "id": "15",
+        "chapters": [
+          17
+        ],
+        "url": "https://archive.org/download/hound_baskervilles_librivox/houndofbaskervilles_15_doyle_64kb.mp3"
+      }
+    ]
+  }
+}

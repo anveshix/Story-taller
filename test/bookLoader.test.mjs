@@ -106,3 +106,21 @@ test("loadLibraryBook fetches book.json and every chapter, and reports failures"
   await assert.rejects(loadLibraryBook("nope", { fetchImpl, base: "./" }), /Could not load .*nope\/book.json \(404\)/);
   await assert.rejects(loadLibraryBook("../evil", { fetchImpl }), /Unknown book id/);
 });
+
+// Unit C3a (Dec 26): a complete book plays its own music bed, credited on screen.
+test("bookToStorybook: the book's music bed plays and is credited", async () => {
+  const { bookToStorybook } = await import("../src/utils/bookLoader.ts");
+  const meta = {
+    id: "demo", title: "Demo", author: "A", year: "1866",
+    edition: { label: "Demo Press", scan: "D.djvu", pages: 1 },
+    chapters: [{ n: 1, title: "Ch", file: "chapters/01.json", firstSeq: 1, lastSeq: 1, pageCount: 1, plate: null }],
+    music: { url: "audio/w.mp3", title: "Fairytale Waltz", artist: "Kevin MacLeod (incompetech.com)", license: "CC BY 3.0", loop: true, duckVolume: 0.18 },
+  };
+  const s = bookToStorybook(meta, [{ chapter: 1, title: "Ch", pages: [{ seq: 1, printed: "1", kind: "text", text: "x", images: [] }] }], "./books/demo/");
+  assert.equal(s.backgroundMusicUrl, "./books/demo/audio/w.mp3");
+  assert.equal(s.musicAttribution, "Fairytale Waltz — Kevin MacLeod (incompetech.com) · CC BY 3.0 · Wikimedia Commons");
+  assert.equal(s.musicDuckVolume, 0.18);
+  assert.equal(s.modelsUsed.composer, "Fairytale Waltz — Kevin MacLeod (incompetech.com)");
+  const quiet = bookToStorybook({ ...meta, music: null }, [{ chapter: 1, title: "Ch", pages: [] }], "./b/");
+  assert.equal(quiet.backgroundMusicUrl, undefined);
+});

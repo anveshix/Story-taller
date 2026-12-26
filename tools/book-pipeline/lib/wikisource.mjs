@@ -34,7 +34,7 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
       const res = await once(params, post);
       const busy = res.status === 429 || res.status === 503 || res.status === 0;
       const json = busy ? null : res.ok ? await res.json() : null;
-      const lag = json?.error?.code === "maxlag";
+      const lag = json?.error?.code === "maxlag" || /busy|ratelimited/i.test(json?.error?.code || ""); // busy search counts too
       if ((busy || lag) && attempt < maxTries) {
         log(`  Wikisource busy (${res.status || "timeout"}), waiting before try ${attempt + 1}`);
         const after = Number(res.headers?.get?.("retry-after"));
@@ -140,6 +140,30 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
 
   /** Map(file -> { thumbUrl, descriptionUrl, license, licenseUrl, artist }) from Commons/local. */
   // 1280 is a standard Wikimedia thumbnail width: served from cache, so it is throttled less.
+  /**
+   * Unit C3a: the first file whose name starts with `prefix` and matches `pattern`, or null.
+   * Lists files by name (list=allimages) instead of using search, which Commons often turns away.
+   */
+  async function findFile(prefix, pattern) {
+    const j = await call({ action: "query", list: "allimages", aiprefix: String(prefix).replace(/ /g, "_"), ailimit: "50" });
+    const re = new RegExp(pattern, "i");
+    const hit = (j.query?.allimages || []).map((r) => String(r.name || r.title).replace(/^File:/, "").replace(/_/g, " ")).find((t) => re.test(t));
+    return hit || null;
+  }
+
+  /** Unit C4: the main page (before any "/") that transcludes pages of this scan, or null. */
+  async function workForIndex(index, probe = [20, 40, 60, 80]) {
+    const counts = new Map();
+    for (const n of probe) {
+      const j = await call({ action: "query", titles: `Page:${index}/${n}`, prop: "transcludedin", tinamespace: "0", tilimit: "50" });
+      for (const t of j.query?.pages?.[0]?.transcludedin || []) {
+        const main = String(t.title).split("/")[0];
+        counts.set(main, (counts.get(main) || 0) + 1);
+      }
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  }
+
   async function imageInfo(files, width = 1280) {
     const out = new Map();
     const list = [...new Set(files)];
@@ -158,6 +182,7 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
         const file = p.title.replace(/^File:/, "");
         const rec = {
           thumbUrl: info.thumburl || info.url,
+          url: info.url || "", // the file itself (audio has an icon as its thumbnail)
           descriptionUrl: info.descriptionurl || "",
           ...licenseFromMeta(info.extmetadata),
         };
@@ -168,5 +193,5 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
     return out;
   }
 
-  return { call, wikitext, chapterPages, pageCount, fetchPages, imageInfo };
+  return { call, wikitext, chapterPages, pageCount, fetchPages, imageInfo, findFile, workForIndex };
 }

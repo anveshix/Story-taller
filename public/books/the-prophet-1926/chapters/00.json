@@ -1,0 +1,90 @@
+{
+  "chapter": 0,
+  "title": "Front matter",
+  "pages": [
+    {
+      "seq": 1,
+      "printed": "1",
+      "kind": "front",
+      "quality": 4,
+      "text": "THE PROPHET",
+      "images": [],
+      "voice": "device"
+    },
+    {
+      "seq": 2,
+      "printed": "2",
+      "kind": "front",
+      "quality": 4,
+      "text": "Books by\nKAHLIL GIBRAN\nTHE MADMAN\nTWENTY DRAWINGS\nTHE FORERUNNER\nTHE PROPHET",
+      "images": [],
+      "voice": "device"
+    },
+    {
+      "seq": 3,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 4,
+      "printed": "Img",
+      "kind": "plate",
+      "quality": 4,
+      "text": "",
+      "images": [
+        {
+          "src": "img/p0004-1.png",
+          "alt": "Illustration on page Img",
+          "caption": "",
+          "credit": "img/p0004-1.png"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "printed": "Title",
+      "kind": "front",
+      "quality": 4,
+      "text": "The Prophet\n\nby\nKahlil Gibran\n\nNew York · Alfred A. Knopf · MCMXXVI",
+      "images": [
+        {
+          "src": "img/p0005-1.png",
+          "alt": "Illustration on page Title",
+          "caption": "",
+          "credit": "img/p0005-1.png"
+        }
+      ],
+      "voice": "device"
+    },
+    {
+      "seq": 6,
+      "printed": "4",
+      "kind": "front",
+      "quality": 4,
+      "text": "Copyright, 1923, by Kahlil Gibran\n\nPublished September, 1923\n\nManufactured in the United States of America",
+      "images": [],
+      "voice": "device"
+    },
+    {
+      "seq": 7,
+      "printed": "Half-Title",
+      "kind": "front",
+      "quality": 4,
+      "text": "The Prophet",
+      "images": [],
+      "voice": "device"
+    },
+    {
+      "seq": 8,
+      "printed": "Note",
+      "kind": "front",
+      "quality": 4,
+      "text": "The twelve illustrations in this volume are re­produced from original drawings by the author",
+      "images": [],
+      "voice": "device"
+    }
+  ]
+}

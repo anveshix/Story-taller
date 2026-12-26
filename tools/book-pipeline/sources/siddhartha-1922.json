@@ -1,0 +1,111 @@
+{
+  "id": "siddhartha-1922",
+  "title": "Siddhartha",
+  "author": "Hermann Hesse",
+  "illustrator": "",
+  "lang": "en",
+  "year": "1922",
+  "edition": "Project Gutenberg #2500, English translation by Gunther Olesch, Anke Dreher, Amy Coulter, Stefan Langer and Semyon Chaichenets",
+  "from": {
+    "fullJson": "public/assets/books/siddhartha_full.json",
+    "gutenberg": "https://www.gutenberg.org/ebooks/2500"
+  },
+  "licence": {
+    "india": "Hermann Hesse died 1962: his German text is public domain in India from 2023 (author death + 60 years); the English translation was given to the public domain by its translators through Project Gutenberg",
+    "us": "Published 1922, before 1931: public domain in the US; the translation is released to the public domain on Project Gutenberg",
+    "images": "Each picture's own licence is in credits.json (public domain, CC BY-SA with its author, or original work)"
+  },
+  "narration": {
+    "kind": "librivox",
+    "reader": "Adrian Praetzellis",
+    "project": "https://librivox.org/siddhartha-by-hermann-hesse/",
+    "archive": "siddhartha_ap_librivox",
+    "licence": "LibriVox recordings are in the public domain",
+    "recordings": [
+      {
+        "id": "01",
+        "chapters": [
+          1
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_01_hesse_64kb.mp3"
+      },
+      {
+        "id": "02",
+        "chapters": [
+          2
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_02_hesse_64kb.mp3"
+      },
+      {
+        "id": "03",
+        "chapters": [
+          3
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_03_hesse_64kb.mp3"
+      },
+      {
+        "id": "04",
+        "chapters": [
+          4
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_04_hesse_64kb.mp3"
+      },
+      {
+        "id": "05",
+        "chapters": [
+          5
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_05_hesse_64kb.mp3"
+      },
+      {
+        "id": "06",
+        "chapters": [
+          6
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_06_hesse_64kb.mp3"
+      },
+      {
+        "id": "07",
+        "chapters": [
+          7
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_07_hesse_64kb.mp3"
+      },
+      {
+        "id": "08",
+        "chapters": [
+          8
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_08_hesse_64kb.mp3"
+      },
+      {
+        "id": "09",
+        "chapters": [
+          9
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_09_hesse_64kb.mp3"
+      },
+      {
+        "id": "10",
+        "chapters": [
+          10
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_10_hesse_64kb.mp3"
+      },
+      {
+        "id": "11",
+        "chapters": [
+          11
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_11_hesse_64kb.mp3"
+      },
+      {
+        "id": "12",
+        "chapters": [
+          12
+        ],
+        "url": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_12_hesse_64kb.mp3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "chapter": 2,
+  "title": "End matter",
+  "pages": [
+    {
+      "seq": 132,
+      "printed": "Type",
+      "kind": "back",
+      "quality": 4,
+      "text": "A Note on the Type in Which This Book Is Set\n\n⁂\n\nThis book is set (on the linotype) in Original Old Style. Of the history of it very little is known; in practically its present form, it has been used for many years for ﬁne book and magazine work. The design of its lower case letters would indicate a derivation from English and Dutch Old Styles of the seventeenth and early eighteenth centuries, the period which reached its culmination in the work of William Caslon. The blackness of its capitals shows clearly, however, that their design was modified in imitation of the Modern faces which so completely displaced the Old Styles during the ﬁrst half of the nineteenth century. Original Old Style possesses in a high degree those two qualities by which a book type must be judged; ﬁrst legibility, and second, the ability to impart a deﬁnite character to a page without intruding itself upon the reader’s consciousness.\n\nSet up and electrotyped by Vail-Ballou\nPress Inc., Binghamton, N. Y. plates\nengraved by Beck Engraving Co.,\nNew York. Paper furnished by\nTileston—Hollingsworth Co.,\nHyde Park, Mass. Printed\nand bound by the Plimpton\nPress, Norwood, Mass.",
+      "images": [
+        {
+          "src": "img/p0132-1.jpg",
+          "alt": "Illustration on page Type",
+          "caption": "",
+          "credit": "img/p0132-1.jpg"
+        }
+      ],
+      "voice": "device"
+    }
+  ]
+}

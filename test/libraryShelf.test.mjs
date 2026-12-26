@@ -10,6 +10,12 @@ test("the shelf lists the complete Alice (1866) beside the classics", () => {
   const shelf = initialShelfBooks(ALL_CLASSIC_STORYBOOKS);
   const alice = shelf.find((b) => b.libraryBookId === "alice-1866");
   assert.ok(alice, "complete Alice is on the shelf");
+  // Unit C9: the classic Alice opens the complete edition, and there is only one Alice
+  assert.equal(alice.classicBookId, "03_alice_in_wonderland");
+  assert.equal(shelf.filter((b) => /Alice/.test(b.title)).length, 1);
+  for (const [classic, lib] of [["06_the_prophet", "the-prophet-1926"], ["07_siddhartha", "siddhartha-1922"]]) {
+    assert.equal(shelf.find((b) => b.classicBookId === classic)?.libraryBookId, lib);
+  }
   assert.ok(shelf.length > 1);
   assert.equal(new Set(shelf.map((b) => b.id)).size, shelf.length, "ids are unique");
 });
@@ -24,7 +30,7 @@ test("opening a complete book loads it from public/books; other books resolve as
   assert.equal(asked, "alice-1866");
   assert.equal(r1.storybook, loaded);
   assert.equal(r1.titleCard, false);
-  const classic = shelf.find((b) => b.category === "classic" && b.classicBookId);
+  const classic = shelf.find((b) => b.category === "classic" && b.classicBookId && !b.libraryBookId);
   asked = null;
   const r2 = await openShelfBook(classic, ALL_CLASSIC_STORYBOOKS, load);
   assert.equal(asked, null, "classics don't use the library loader");

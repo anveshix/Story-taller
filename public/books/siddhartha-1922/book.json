@@ -1,0 +1,160 @@
+{
+  "id": "siddhartha-1922",
+  "title": "Siddhartha",
+  "author": "Hermann Hesse",
+  "illustrator": "",
+  "lang": "en",
+  "year": "1922",
+  "edition": {
+    "label": "Project Gutenberg #2500, English translation by Gunther Olesch, Anke Dreher, Amy Coulter, Stefan Langer and Semyon Chaichenets",
+    "scan": "",
+    "scanUrl": "https://www.gutenberg.org/ebooks/2500",
+    "pages": 386
+  },
+  "pagination": "reader",
+  "textSha256": "f592c431068187effdca5eb74db5bf35ebbab9abccfa1c795cd1f2a0d449cf97",
+  "charCount": 215121,
+  "wordCount": 39083,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "The Son of the Brahman",
+      "file": "chapters/01.json",
+      "firstSeq": 1,
+      "lastSeq": 29,
+      "pageCount": 29,
+      "plate": "img/01-brahmin-son.jpg"
+    },
+    {
+      "n": 2,
+      "title": "With the Samanas",
+      "file": "chapters/02.json",
+      "firstSeq": 30,
+      "lastSeq": 63,
+      "pageCount": 34,
+      "plate": "img/02-samanas-forest.jpg"
+    },
+    {
+      "n": 3,
+      "title": "Gotama",
+      "file": "chapters/03.json",
+      "firstSeq": 64,
+      "lastSeq": 93,
+      "pageCount": 30,
+      "plate": "img/03a-gotama-grove.jpg"
+    },
+    {
+      "n": 4,
+      "title": "Awakening",
+      "file": "chapters/04.json",
+      "firstSeq": 94,
+      "lastSeq": 108,
+      "pageCount": 15,
+      "plate": "img/04a-awakening-path.jpg"
+    },
+    {
+      "n": 5,
+      "title": "Kamala",
+      "file": "chapters/05.json",
+      "firstSeq": 109,
+      "lastSeq": 152,
+      "pageCount": 44,
+      "plate": "img/05-kamala-garden.jpg"
+    },
+    {
+      "n": 6,
+      "title": "With the Childlike People",
+      "file": "chapters/06.json",
+      "firstSeq": 153,
+      "lastSeq": 182,
+      "pageCount": 30,
+      "plate": "img/06-childlike-people-bazaar.jpg"
+    },
+    {
+      "n": 7,
+      "title": "Sansara",
+      "file": "chapters/07.json",
+      "firstSeq": 183,
+      "lastSeq": 214,
+      "pageCount": 32,
+      "plate": "img/07-samsara-songbird.jpg"
+    },
+    {
+      "n": 8,
+      "title": "By the River",
+      "file": "chapters/08.json",
+      "firstSeq": 215,
+      "lastSeq": 254,
+      "pageCount": 40,
+      "plate": "img/08a-river-despair.jpg"
+    },
+    {
+      "n": 9,
+      "title": "The Ferryman",
+      "file": "chapters/09.json",
+      "firstSeq": 255,
+      "lastSeq": 298,
+      "pageCount": 44,
+      "plate": "img/09-ferryman-river.jpg"
+    },
+    {
+      "n": 10,
+      "title": "The Son",
+      "file": "chapters/10.json",
+      "firstSeq": 299,
+      "lastSeq": 329,
+      "pageCount": 31,
+      "plate": "img/10-the-son-gumti.jpg"
+    },
+    {
+      "n": 11,
+      "title": "Om",
+      "file": "chapters/11.json",
+      "firstSeq": 330,
+      "lastSeq": 351,
+      "pageCount": 22,
+      "plate": "img/11-om-river.jpg"
+    },
+    {
+      "n": 12,
+      "title": "Govinda",
+      "file": "chapters/12.json",
+      "firstSeq": 352,
+      "lastSeq": 386,
+      "pageCount": 35,
+      "plate": "img/12a-govinda-vision.jpg"
+    }
+  ],
+  "narration": {
+    "kind": "librivox",
+    "reader": "Adrian Praetzellis",
+    "project": "https://librivox.org/siddhartha-by-hermann-hesse/",
+    "licence": "LibriVox recordings are in the public domain",
+    "recordings": {
+      "10": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_10_hesse_64kb.mp3",
+      "11": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_11_hesse_64kb.mp3",
+      "12": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_12_hesse_64kb.mp3",
+      "01": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_01_hesse_64kb.mp3",
+      "02": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_02_hesse_64kb.mp3",
+      "03": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_03_hesse_64kb.mp3",
+      "04": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_04_hesse_64kb.mp3",
+      "05": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_05_hesse_64kb.mp3",
+      "06": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_06_hesse_64kb.mp3",
+      "07": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_07_hesse_64kb.mp3",
+      "08": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_08_hesse_64kb.mp3",
+      "09": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_09_hesse_64kb.mp3"
+    }
+  },
+  "music": {
+    "url": "audio/meditation-impromptu-02.mp3",
+    "title": "Meditation Impromptu 02",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 3.0",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Meditation_Impromptu_02_(ISRC_USUAN1100162).mp3",
+    "loop": true,
+    "duckVolume": 0.18
+  },
+  "credits": "credits.json",
+  "pipeline": "1"
+}

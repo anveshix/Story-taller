@@ -1,0 +1,86 @@
+{
+  "id": "the-prophet-1926",
+  "title": "The Prophet",
+  "author": "Kahlil Gibran",
+  "illustrator": "Kahlil Gibran",
+  "lang": "en",
+  "year": "1923",
+  "edition": "Alfred A. Knopf, New York, 1926 printing (Wikisource scan)",
+  "wikisource": {
+    "site": "en.wikisource.org",
+    "title": "The Prophet (Gibran)"
+  },
+  "licence": {
+    "india": "Kahlil Gibran died 1931: public domain in India (author death + 60 years)",
+    "us": "First published 1923 and this printing 1926, before 1931: public domain in the US",
+    "images": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+  },
+  "music": {
+    "file": "audio/meditation-impromptu-01.mp3",
+    "title": "Meditation Impromptu 01",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "duckVolume": 0.18,
+    "search": {
+      "query": "Meditation Impromptu 01",
+      "match": "^Meditation Impromptu 01 \\(ISRC"
+    }
+  },
+  "narration": {
+    "kind": "librivox",
+    "reader": "Mark F. Smith",
+    "project": "https://librivox.org/the-prophet-by-kahlil-gibran/",
+    "archive": "prophet1_1901_librivox",
+    "licence": "LibriVox recordings are in the public domain (version 1, solo reading)",
+    "recordings": [
+      {
+        "id": "01",
+        "chapters": [
+          1
+        ],
+        "url": "https://archive.org/download/prophet1_1901_librivox/prophet1_01_gibran_64kb.mp3"
+      },
+      {
+        "id": "02",
+        "chapters": [
+          1
+        ],
+        "url": "https://archive.org/download/prophet1_1901_librivox/prophet1_02_gibran_64kb.mp3"
+      },
+      {
+        "id": "03",
+        "chapters": [
+          1
+        ],
+        "url": "https://archive.org/download/prophet1_1901_librivox/prophet1_03_gibran_64kb.mp3"
+      },
+      {
+        "id": "04",
+        "chapters": [
+          1
+        ],
+        "url": "https://archive.org/download/prophet1_1901_librivox/prophet1_04_gibran_64kb.mp3"
+      },
+      {
+        "id": "05",
+        "chapters": [
+          1
+        ],
+        "url": "https://archive.org/download/prophet1_1901_librivox/prophet1_05_gibran_64kb.mp3"
+      },
+      {
+        "id": "06",
+        "chapters": [
+          1
+        ],
+        "url": "https://archive.org/download/prophet1_1901_librivox/prophet1_06_gibran_64kb.mp3"
+      },
+      {
+        "id": "07",
+        "chapters": [
+          1
+        ],
+        "url": "https://archive.org/download/prophet1_1901_librivox/prophet1_07_gibran_64kb.mp3"
+      }
+    ]
+  }
+}

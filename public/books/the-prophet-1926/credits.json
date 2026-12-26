@@ -1,0 +1,135 @@
+{
+  "book": "the-prophet-1926",
+  "text": {
+    "source": "https://en.wikisource.org/wiki/The_Prophet_(Gibran)",
+    "scan": "Kahlil Gibran - The Prophet (1926 edition, Knopf).pdf",
+    "license": "Public domain (text); Wikisource transcription",
+    "basis": {
+      "india": "Kahlil Gibran died 1931: public domain in India (author death + 60 years)",
+      "us": "First published 1923 and this printing 1926, before 1931: public domain in the US",
+      "images": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    }
+  },
+  "files": [
+    {
+      "path": "img/p0004-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_01.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0005-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Illustration_from_title_page_of_The_forerunner,_his_parables_and_poems.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0013-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_02.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0021-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_03.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0027-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_04.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0031-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_05.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0035-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_06.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0059-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_07.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0075-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_08.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0093-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_09.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0109-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_10.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0115-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_11.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0129-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_12.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Kahlil Gibran",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "img/p0132-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:AHSCP,_cover_picture.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Unknown authorUnknown author",
+      "basis": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+    },
+    {
+      "path": "audio/meditation-impromptu-01.mp3",
+      "source": "https://commons.wikimedia.org/wiki/File:Meditation_Impromptu_01_(ISRC_USUAN1100163).mp3",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "basis": "Music bed \"Meditation Impromptu 01\", licensed CC BY 3.0 via Wikimedia Commons"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "book": "hound-1902",
+  "text": {
+    "source": "https://en.wikisource.org/wiki/The_Hound_of_the_Baskervilles_(Newnes%2C_1902)",
+    "scan": "Hound of Baskervilles.djvu",
+    "license": "Public domain (text); Wikisource transcription",
+    "basis": {
+      "india": "Arthur Conan Doyle died 1930 and Sidney Paget died 1908: public domain in India (author death + 60 years)",
+      "us": "Published 1902, before 1931: public domain in the US",
+      "images": "Sidney Paget's original illustrations (he died 1908): public domain"
+    }
+  },
+  "files": [
+    {
+      "path": "img/p0001-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cover_(Hound_of_Baskervilles,_1902).jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Alfred Garth Jones",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0008-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-42_-_Frontispiece_(Hound_of_Baskervilles).jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860-1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0039-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-05_-_Hound_of_Baskervilles,_page_24.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860-1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0075-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-11_-_Sir_Henry_Baskerville_(Hound_of_Baskervilles,_page_58).jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860-1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0095-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-14_-_Hound_of_Baskervilles,_page_76f.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860-1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0105-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-16_-_Hound_of_Baskervilles,_page_85.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860-1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0141-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-21_-_Hound_of_Baskervilles,_page_118.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860-1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0185-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-27_-_Legend_of_the_wicked_Hugo_(Hound_of_Baskervilles,_page_160).jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860-1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0191-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-28_-_Hound_of_Baskervilles,_page_163.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860-1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0233-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-34_-_Hound_of_Baskervilles,_page_204.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860-1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0239-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-35.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860-1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0283-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-41.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860 - 1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0295-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-43.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860 - 1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0347-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-53_-_The_coal-black_Hound_(Hound_of_Baskervilles).jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "w:Sidney Paget",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0357-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-52.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860 - 1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0363-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-54_-_The_Hound_killed_by_Holmes.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860 - 1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "img/p0371-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Houn-56.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sidney Paget (1860 - 1908)",
+      "basis": "Sidney Paget's original illustrations (he died 1908): public domain"
+    },
+    {
+      "path": "audio/hound-music.mp3",
+      "source": "https://commons.wikimedia.org/wiki/File:Lightless_Dawn_(ISRC_USUAN1100655).mp3",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "basis": "Music bed \"Lightless Dawn\", licensed CC BY 3.0 via Wikimedia Commons"
+    }
+  ]
+}

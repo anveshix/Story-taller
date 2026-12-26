@@ -185,3 +185,33 @@ test("pageTimings: a recording's first page, partly heard after the LibriVox int
   const none = pageTimings([{ seq: 1, kind: "text", text: "title page words here" }, pages[1]], heard, "03");
   assert.equal(none.get(1).voice, "device");
 });
+
+// Unit C3b (Dec 26): several recordings that read one long chapter in turn (The Prophet is one page
+// on Wikisource, read in 7 parts). Each recording takes the pages it reads, from where the last stopped.
+test("applyNarration: recordings that share a chapter take its pages in turn", () => {
+  const book = { chapters: [{ n: 1 }] };
+  const chapters = [{ chapter: 1, pages: [
+    { seq: 1, kind: "front", text: "the prophet a book" },
+    { seq: 2, kind: "text", text: "almustafa the chosen and the beloved who was a dawn" },
+    { seq: 3, kind: "text", text: "then almitra spoke again and said what of marriage" },
+    { seq: 4, kind: "text", text: "and a woman who held a babe against her bosom said" },
+    { seq: 5, kind: "text", text: "then said a rich man speak to us of giving" },
+  ] }];
+  const narration = { kind: "librivox", reader: "R", project: "p", recordings: [
+    { id: "01", chapters: [1], url: "u1" }, { id: "02", chapters: [1], url: "u2" },
+  ] };
+  const transcripts = {
+    "01": words("this is a librivox recording almustafa the chosen and the beloved who was a dawn then almitra spoke again and said what of marriage", 0, 0.4),
+    "02": words("and a woman who held a babe against her bosom said then said a rich man speak to us of giving", 0, 0.4),
+  };
+  const r = applyNarration({ book, chapters, narration, transcripts });
+  const p = chapters[0].pages;
+  assert.equal(p[0].voice, "device", "the title page isn't read");
+  assert.deepEqual([p[1].audio.rec, p[2].audio.rec, p[3].audio.rec, p[4].audio.rec], ["01", "01", "02", "02"]);
+  assert.ok(p[3].audio.start < 1, "the second recording starts its own clock");
+  assert.equal(r.narrated, 4);
+  // a missing second transcript leaves its pages on the device voice
+  const ch2 = structuredClone(chapters);
+  applyNarration({ book, chapters: ch2, narration, transcripts: { "01": transcripts["01"] } });
+  assert.deepEqual(ch2[0].pages.map((x) => x.audio?.rec || x.voice), ["device", "01", "01", "device", "device"]);
+});

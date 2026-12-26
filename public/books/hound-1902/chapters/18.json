@@ -1,0 +1,46 @@
+{
+  "chapter": 18,
+  "title": "End matter",
+  "pages": [
+    {
+      "seq": 404,
+      "printed": "360",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 405,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 406,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 407,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 408,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    }
+  ]
+}
