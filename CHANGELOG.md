@@ -1,5 +1,18 @@
 # Changelog (परिवर्तन सूची)
 
+## Unreleased — every book complete (हर पुस्तक पूरी)
+
+### Added
+- Shelf completeness check (C1): `npm run books:shelf` lists, for every book on the shelf, what is
+  missing among pages, pictures, music and narration, and writes `docs/shelf-completeness.md`.
+  `test/shelfCompleteness.test.mjs` keeps the list true as each book is finished.
+- Link check (C2): the Media licence check now also loads every remote picture and narration track
+  and fails on any that doesn't load.
+
+### Fixed
+- 61 picture links in Alice and Pride and Prejudice pointed to `thumb.wikimedia.org`, which serves
+  no images; they now point to the original files on Wikimedia Commons.
+
 ## v1.4.0 — Alice read aloud by a person (Dec 26, 2026)
 
 ### Added

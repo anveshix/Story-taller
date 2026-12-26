@@ -5,7 +5,7 @@ name: Media licence check
 on:
   pull_request:
   push:
-    branches: ["licence/**"]
+    branches: ["licence/**", "books/**"]
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ permissions:
 jobs:
   commons:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,3 +22,5 @@ jobs:
           node-version: "22"
       - name: Check Commons licences (सार्वजनिक डोमेन जाँच)
         run: node tools/media-check/cli.mjs src/data/presets.ts server/lib/jsonExtractor.ts public/assets/books/*.json
+      - name: Check every remote picture and track loads (लिंक जाँच)
+        run: node tools/media-check/links-cli.mjs src/data/presets.ts public/assets/books/*.json public/books/*/book.json

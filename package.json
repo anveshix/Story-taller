@@ -17,7 +17,8 @@
     "books:build": "node tools/book-pipeline/cli.mjs build",
     "books:verify": "node tools/book-pipeline/cli.mjs verify",
     "media:check": "node tools/media-check/cli.mjs src/data/presets.ts server/lib/jsonExtractor.ts public/assets/books/*.json",
-    "notices": "node tools/third-party/notices.mjs"
+    "notices": "node tools/third-party/notices.mjs",
+    "books:shelf": "node --import tsx scripts/shelf-audit.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
